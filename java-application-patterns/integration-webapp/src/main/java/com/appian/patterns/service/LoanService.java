@@ -84,6 +84,19 @@ public class LoanService {
         return loan;
     }
 
+    public Optional<Loan> updateLoanStatus(Long id, String status, String notes, String integrationUsed) {
+        Loan loan = loanStore.get(id);
+        if (loan != null) {
+            loan.setStatus(status);
+            loan.setStatusNotes("Manual Review: " + notes);
+            if (integrationUsed != null) {
+                loan.setIntegrationTypeUsed(integrationUsed);
+            }
+            return Optional.of(loan);
+        }
+        return Optional.empty();
+    }
+
     public Optional<Loan> getLoan(Long id) {
         return Optional.ofNullable(loanStore.get(id));
     }

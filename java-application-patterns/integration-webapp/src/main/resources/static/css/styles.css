@@ -370,3 +370,322 @@ tr:hover td {
 .panel:nth-child(4) { animation-delay: 0.3s; }
 .panel:nth-child(5) { animation-delay: 0.4s; }
 .panel:nth-child(6) { animation-delay: 0.5s; }
+.panel:nth-child(7) { animation-delay: 0.6s; }
+
+/* Appian SAIL Emulation Styles */
+.sail-tabs-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.sail-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.sail-tab-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all var(--transition-speed);
+}
+
+.sail-tab-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.sail-tab-btn.active {
+    background: var(--btn-gradient);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 198, 255, 0.2);
+}
+
+.sail-view-switches {
+    display: flex;
+    background: rgba(8, 7, 17, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 3px;
+}
+
+.sail-switch-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all var(--transition-speed);
+}
+
+.sail-switch-btn.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+}
+
+/* Simulated Appian Canvas */
+.appian-canvas {
+    background: #f4f6f9;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    color: #333333;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.appian-header-bar {
+    background: #092c5c;
+    color: #ffffff;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #0072ff;
+}
+
+.appian-brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0.5px;
+}
+
+.appian-brand i {
+    color: #00ffca;
+}
+
+.appian-environment {
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 3px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+}
+
+.appian-form-content {
+    padding: 25px;
+    background: #f4f6f9;
+    max-height: 520px;
+    overflow-y: auto;
+}
+
+.appian-form-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 5px;
+}
+
+.appian-form-instructions {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.appian-section-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.appian-section-hdr {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #004b90;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #f3f4f6;
+    padding-bottom: 8px;
+}
+
+.appian-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .appian-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.appian-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.appian-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.appian-label .required-dot {
+    color: #dc2626;
+    margin-left: 2px;
+}
+
+.appian-control {
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    color: #111827;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 0.92rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.appian-control:focus {
+    border-color: #0072ff;
+    box-shadow: 0 0 0 3px rgba(0, 114, 255, 0.15);
+}
+
+.appian-control-readonly {
+    background: #f9fafb;
+    border-color: #e5e7eb;
+    color: #4b5563;
+    pointer-events: none;
+}
+
+.appian-radio-group {
+    display: flex;
+    gap: 20px;
+    padding-top: 5px;
+}
+
+.appian-radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #374151;
+}
+
+.appian-radio-option input {
+    width: auto;
+    cursor: pointer;
+}
+
+.appian-footer-bar {
+    background: #ffffff;
+    padding: 15px 25px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.appian-btn {
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.2s;
+}
+
+.appian-btn-primary {
+    background: #0072ff;
+    color: #ffffff;
+}
+
+.appian-btn-primary:hover {
+    background: #005ecf;
+}
+
+.appian-btn-secondary {
+    background: #ffffff;
+    color: #0072ff;
+    border-color: #0072ff;
+}
+
+.appian-btn-secondary:hover {
+    background: rgba(0, 114, 255, 0.05);
+}
+
+.appian-btn-disabled {
+    background: #e5e7eb;
+    color: #9ca3af;
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+}
+
+.appian-btn-disabled:hover {
+    background: #e5e7eb;
+}
+
+/* Grid Styles for ReadOnly Grid Mock */
+.appian-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+.appian-grid th {
+    background: #f3f4f6 !important;
+    color: #374151 !important;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px 12px;
+    border-bottom: 2px solid #e5e7eb;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+.appian-grid td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #4b5563;
+    font-size: 0.9rem;
+}
+
+.appian-grid tr:hover td {
+    background: rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Code Highlighting in Dark Mode console */
+.console.sail {
+    color: #abb2bf;
+    background: #1e1e24;
+    padding: 20px;
+    font-size: 0.85rem;
+    height: 520px;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.sail-kw { color: #c678dd; font-weight: bold; } /* Functions and Layouts */
+.sail-var { color: #e06c75; } /* Rule Inputs / Variables */
+.sail-str { color: #98c379; } /* Strings */
+.sail-num { color: #d19a66; } /* Numbers / Booleans */
+.sail-comment { color: #5c6370; font-style: italic; } /* Comments */
+

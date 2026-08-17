@@ -276,6 +276,201 @@
                 </div>
             </div>
 
+            <!-- Appian UI Forms Sandbox Card -->
+            <div class="panel" style="grid-column: span 2;">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fa-solid fa-window-restore"></i>
+                        Appian SAIL Forms Simulator
+                    </div>
+                    <span class="badge" style="background: rgba(0, 114, 255, 0.2); color: var(--accent-blue); border: 1px solid rgba(0, 114, 255, 0.4);">SAIL UI Interfaces</span>
+                </div>
+                
+                <div class="sail-tabs-container">
+                    <div class="sail-tabs">
+                        <button type="button" id="tab-request-form" class="sail-tab-btn active" onclick="switchForm('request')">
+                            <i class="fa-solid fa-file-invoice"></i> AP_LoanRequestForm
+                        </button>
+                        <button type="button" id="tab-approval-form" class="sail-tab-btn" onclick="switchForm('approval')">
+                            <i class="fa-solid fa-clipboard-check"></i> AP_LoanApprovalForm
+                        </button>
+                    </div>
+                    <div class="sail-view-switches">
+                        <button type="button" id="switch-render-mode" class="sail-switch-btn active" onclick="switchMode('render')">
+                            Interactive UI
+                        </button>
+                        <button type="button" id="switch-code-mode" class="sail-switch-btn" onclick="switchMode('code')">
+                            SAIL Expression
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Appian Form Canvas -->
+                <div id="appian-canvas-container">
+                    <!-- Render Mode for Loan Request Form -->
+                    <div id="sail-render-request" class="appian-canvas">
+                        <div class="appian-header-bar">
+                            <div class="appian-brand">
+                                <i class="fa-solid fa-square-envelope" style="color: #00ffca;"></i> Appian SAIL
+                            </div>
+                            <div class="appian-environment">Freddie Mac Dev Environment</div>
+                        </div>
+                        <form id="appian-request-form-ui">
+                            <div class="appian-form-content">
+                                <div class="appian-form-title">Freddie Mac - Underwriting Loan Request</div>
+                                <div class="appian-form-instructions">Submit applicant financial credentials for mortgage underwriting.</div>
+                                
+                                <div class="appian-section-card">
+                                    <div class="appian-section-hdr">Applicant Details</div>
+                                    <div class="appian-row">
+                                        <div class="appian-field">
+                                            <label class="appian-label">Applicant Name <span class="required-dot">*</span></label>
+                                            <input type="text" id="appian-req-name" class="appian-control" value="Thomas Anderson" required>
+                                        </div>
+                                        <div class="appian-field">
+                                            <label class="appian-label">Email Address <span class="required-dot">*</span></label>
+                                            <input type="email" id="appian-req-email" class="appian-control" value="neo@matrix.io" required>
+                                        </div>
+                                    </div>
+                                    <div class="appian-row">
+                                        <div class="appian-field">
+                                            <label class="appian-label">Loan Purpose <span class="required-dot">*</span></label>
+                                            <select id="appian-req-purpose" class="appian-control" required>
+                                                <option value="Purchase" selected>Purchase</option>
+                                                <option value="Refinance">Refinance</option>
+                                                <option value="Construction">Construction</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="appian-section-card">
+                                    <div class="appian-section-hdr">Financial Credentials</div>
+                                    <div class="appian-row">
+                                        <div class="appian-field">
+                                            <label class="appian-label">Credit Score <span class="required-dot">*</span></label>
+                                            <input type="number" id="appian-req-score" class="appian-control" value="750" required>
+                                        </div>
+                                        <div class="appian-field">
+                                            <label class="appian-label">Loan Amount ($) <span class="required-dot">*</span></label>
+                                            <input type="number" id="appian-req-amount" class="appian-control" value="620000" required>
+                                        </div>
+                                    </div>
+                                    <div class="appian-row">
+                                        <div class="appian-field">
+                                            <label class="appian-label">Annual Income ($) <span class="required-dot">*</span></label>
+                                            <input type="number" id="appian-req-income" class="appian-control" value="180000" required>
+                                        </div>
+                                        <div class="appian-field">
+                                            <label class="appian-label">Monthly Debt ($) <span class="required-dot">*</span></label>
+                                            <input type="number" id="appian-req-debt" class="appian-control" value="3200" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="appian-footer-bar">
+                                <button type="button" class="appian-btn appian-btn-secondary" onclick="resetAppianForm('request')">Cancel</button>
+                                <button type="submit" class="appian-btn appian-btn-primary">Submit Loan Request</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Render Mode for Loan Approval Task Form -->
+                    <div id="sail-render-approval" class="appian-canvas" style="display: none;">
+                        <div class="appian-header-bar">
+                            <div class="appian-brand">
+                                <i class="fa-solid fa-square-check" style="color: #00ffca;"></i> Appian Tasks
+                            </div>
+                            <div class="appian-environment">Freddie Mac Dev Environment</div>
+                        </div>
+                        <form id="appian-approval-form-ui">
+                            <div class="appian-form-content">
+                                <div class="appian-form-title">Freddie Mac Underwriting - Manual Review Task</div>
+                                <div class="appian-form-instructions">Review loan application details, calculated ratios, and submit decision.</div>
+                                
+                                <div class="appian-section-card">
+                                    <div class="appian-section-hdr">Select Application for Underwriting Task</div>
+                                    <div class="appian-field" style="margin-bottom: 15px;">
+                                        <label class="appian-label">Select Loan Application (CDT) <span class="required-dot">*</span></label>
+                                        <select id="appian-appr-select" class="appian-control" onchange="populateApprovalDetails()" required>
+                                            <option value="">-- Choose Submitted Loan --</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="appian-section-card" id="appian-appr-details-section" style="display: none;">
+                                    <div class="appian-section-hdr">Loan Application Details (Read-Only Grid)</div>
+                                    <table class="appian-grid">
+                                        <thead>
+                                            <tr>
+                                                <th>Field</th>
+                                                <th>Value</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Applicant Name</strong></td>
+                                                <td id="td-appr-name">Thomas Anderson</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Loan Amount</strong></td>
+                                                <td id="td-appr-amount">$620,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Annual Income</strong></td>
+                                                <td id="td-appr-income">$180,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Credit Score</strong></td>
+                                                <td id="td-appr-score">750</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>DTI Ratio</strong></td>
+                                                <td id="td-appr-dti">17.78%</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="appian-section-card">
+                                    <div class="appian-section-hdr">Underwriter Verdict</div>
+                                    <div class="appian-field" style="margin-bottom: 15px;">
+                                        <label class="appian-label">Decision <span class="required-dot">*</span></label>
+                                        <div class="appian-radio-group">
+                                            <label class="appian-radio-option">
+                                                <input type="radio" name="appian-decision" value="APPROVED" checked> Approve Loan
+                                            </label>
+                                            <label class="appian-radio-option">
+                                                <input type="radio" name="appian-decision" value="REJECTED"> Reject Loan
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="appian-field">
+                                        <label class="appian-label">Underwriting Notes <span class="required-dot">*</span></label>
+                                        <textarea id="appian-appr-notes" class="appian-control" rows="3" placeholder="Specify rationale for loan approval or rejection..." required>Credit score and income support requested loan amount.</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="appian-footer-bar">
+                                <button type="button" class="appian-btn appian-btn-secondary" onclick="resetAppianForm('approval')">Revert</button>
+                                <button type="submit" id="appian-submit-verdict-btn" class="appian-btn appian-btn-primary appian-btn-disabled" disabled>Submit Verdict</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Code Mode: Raw SAIL Code display -->
+                    <div id="sail-code-view" class="console sail" style="display: none; white-space: pre;"></div>
+                </div>
+
+                <div class="output-area" style="margin-top: 20px;">
+                    <div class="output-label">
+                        <span>Simulator Integration Log</span>
+                        <span id="sail-sim-time"></span>
+                    </div>
+                    <div id="sail-sim-console" class="console" style="color: var(--accent-blue); height: 100px; overflow-y: auto;">Ready. Forms simulate execution of Appian Process Flow.</div>
+                </div>
+            </div>
+
             <!-- Appian Export Download Card -->
             <div class="panel export-panel">
                 <div class="panel-header">
@@ -300,6 +495,10 @@
                     <div class="export-item">
                         <i class="fa-regular fa-square-check"></i>
                         <span>Integrations for REST, Struts, SOAP & Servlets</span>
+                    </div>
+                    <div class="export-item">
+                        <i class="fa-regular fa-square-check"></i>
+                        <span>UI Forms: <strong>AP_LoanRequestForm</strong> & <strong>AP_LoanApprovalForm</strong></span>
                     </div>
                     <div class="export-item">
                         <i class="fa-regular fa-square-check"></i>
@@ -363,6 +562,298 @@
         const pluginConsole = document.getElementById('plugin-console');
         const loanTableBody = document.getElementById('loan-table-body');
         const btnRefreshLoans = document.getElementById('btn-refresh-loans');
+
+        // Appian SAIL Simulator State
+        let currentActiveForm = 'request';
+        let currentViewMode = 'render';
+        let activeLoans = [];
+
+        // Raw SAIL Code Markup
+        const requestFormSailCode = `
+<span class="sail-comment">/* AP_LoanRequestForm.sail */</span>
+<span class="sail-kw">a!formLayout</span>(
+  <span class="sail-kw">label:</span> <span class="sail-str">"Freddie Mac - Underwriting Loan Request"</span>,
+  <span class="sail-kw">instructions:</span> <span class="sail-str">"Submit applicant financial credentials for mortgage underwriting."</span>,
+  <span class="sail-kw">contents:</span> {
+    <span class="sail-kw">a!sectionLayout</span>(
+      <span class="sail-kw">label:</span> <span class="sail-str">"Applicant Details"</span>,
+      <span class="sail-kw">contents:</span> {
+        <span class="sail-kw">a!columnsLayout</span>(
+          <span class="sail-kw">columns:</span> {
+            <span class="sail-kw">a!columnLayout</span>(
+              <span class="sail-kw">contents:</span> {
+                <span class="sail-kw">a!textField</span>(
+                  <span class="sail-kw">label:</span> <span class="sail-str">"Applicant Name"</span>,
+                  <span class="sail-kw">value:</span> <span class="sail-var">ri!loanApplication.applicantName</span>,
+                  <span class="sail-kw">saveInto:</span> <span class="sail-var">ri!loanApplication.applicantName</span>,
+                  <span class="sail-kw">required:</span> <span class="sail-num">true()</span>
+                ),
+                <span class="sail-kw">a!textField</span>(
+                  <span class="sail-kw">label:</span> <span class="sail-str">"Email Address"</span>,
+                  <span class="sail-kw">value:</span> <span class="sail-var">ri!loanApplication.email</span>,
+                  <span class="sail-kw">saveInto:</span> <span class="sail-var">ri!loanApplication.email</span>,
+                  <span class="sail-kw">required:</span> <span class="sail-num">true()</span>
+                )
+              }
+            ),
+            <span class="sail-kw">a!columnLayout</span>(
+              <span class="sail-kw">contents:</span> {
+                <span class="sail-kw">a!dropdownField</span>(
+                  <span class="sail-kw">label:</span> <span class="sail-str">"Loan Purpose"</span>,
+                  <span class="sail-kw">placeholder:</span> <span class="sail-str">"--- Select Purpose ---"</span>,
+                  <span class="sail-kw">choiceLabels:</span> {<span class="sail-str">"Purchase"</span>, <span class="sail-str">"Refinance"</span>, <span class="sail-str">"Construction"</span>},
+                  <span class="sail-kw">choiceValues:</span> {<span class="sail-str">"Purchase"</span>, <span class="sail-str">"Refinance"</span>, <span class="sail-str">"Construction"</span>},
+                  <span class="sail-kw">value:</span> <span class="sail-var">ri!loanApplication.purpose</span>,
+                  <span class="sail-kw">saveInto:</span> <span class="sail-var">ri!loanApplication.purpose</span>,
+                  <span class="sail-kw">required:</span> <span class="sail-num">true()</span>
+                )
+              }
+            )
+          }
+        )
+      }
+    ),
+    <span class="sail-kw">a!sectionLayout</span>(
+      <span class="sail-kw">label:</span> <span class="sail-str">"Financial Credentials"</span>,
+      <span class="sail-kw">contents:</span> {
+        <span class="sail-kw">a!columnsLayout</span>(
+          <span class="sail-kw">columns:</span> {
+            <span class="sail-kw">a!columnLayout</span>(
+              <span class="sail-kw">contents:</span> {
+                <span class="sail-kw">a!integerField</span>(
+                  <span class="sail-kw">label:</span> <span class="sail-str">"Credit Score"</span>,
+                  <span class="sail-kw">value:</span> <span class="sail-var">ri!loanApplication.creditScore</span>,
+                  <span class="sail-kw">saveInto:</span> <span class="sail-var">ri!loanApplication.creditScore</span>,
+                  <span class="sail-kw">required:</span> <span class="sail-num">true()</span>
+                ),
+                <span class="sail-kw">a!floatingPointField</span>(
+                  <span class="sail-kw">label:</span> <span class="sail-str">"Loan Amount ($)"</span>,
+                  <span class="sail-kw">value:</span> <span class="sail-var">ri!loanApplication.loanAmount</span>,
+                  <span class="sail-kw">saveInto:</span> <span class="sail-var">ri!loanApplication.loanAmount</span>,
+                  <span class="sail-kw">required:</span> <span class="sail-num">true()</span>
+                )
+              }
+            ),
+            <span class="sail-kw">a!columnLayout</span>(
+              <span class="sail-kw">contents:</span> {
+                <span class="sail-kw">a!floatingPointField</span>(
+                  <span class="sail-kw">label:</span> <span class="sail-str">"Annual Income ($)"</span>,
+                  <span class="sail-kw">value:</span> <span class="sail-var">ri!loanApplication.annualIncome</span>,
+                  <span class="sail-kw">saveInto:</span> <span class="sail-var">ri!loanApplication.annualIncome</span>,
+                  <span class="sail-kw">required:</span> <span class="sail-num">true()</span>
+                ),
+                <span class="sail-kw">a!floatingPointField</span>(
+                  <span class="sail-kw">label:</span> <span class="sail-str">"Monthly Debt ($)"</span>,
+                  <span class="sail-kw">value:</span> <span class="sail-var">ri!loanApplication.monthlyDebt</span>,
+                  <span class="sail-kw">saveInto:</span> <span class="sail-var">ri!loanApplication.monthlyDebt</span>,
+                  <span class="sail-kw">required:</span> <span class="sail-num">true()</span>
+                )
+              }
+            )
+          }
+        )
+      }
+    )
+  },
+  <span class="sail-kw">buttons:</span> <span class="sail-kw">a!buttonLayout</span>(
+    <span class="sail-kw">primaryButtons:</span> {
+      <span class="sail-kw">a!buttonWidget</span>(
+        <span class="sail-kw">label:</span> <span class="sail-str">"Submit Loan Request"</span>,
+        <span class="sail-kw">submit:</span> <span class="sail-num">true()</span>,
+        <span class="sail-kw">style:</span> <span class="sail-str">"PRIMARY"</span>
+      )
+    }
+  )
+)`;
+
+        const approvalFormSailCode = `
+<span class="sail-comment">/* AP_LoanApprovalForm.sail */</span>
+<span class="sail-kw">a!formLayout</span>(
+  <span class="sail-kw">label:</span> <span class="sail-str">"Freddie Mac Underwriting - Manual Review Task"</span>,
+  <span class="sail-kw">instructions:</span> <span class="sail-str">"Review loan application details, calculated ratios, and submit decision."</span>,
+  <span class="sail-kw">contents:</span> {
+    <span class="sail-kw">a!readOnlyGridField</span>(
+      <span class="sail-kw">label:</span> <span class="sail-str">"Loan Application Details"</span>,
+      <span class="sail-kw">data:</span> <span class="sail-var">ri!loanApplication</span>,
+      <span class="sail-kw">columns:</span> {
+        <span class="sail-kw">a!gridColumn</span>(<span class="sail-kw">label:</span> <span class="sail-str">"Applicant Name"</span>, <span class="sail-kw">value:</span> <span class="sail-var">fv!row.applicantName</span>),
+        <span class="sail-kw">a!gridColumn</span>(<span class="sail-kw">label:</span> <span class="sail-str">"Loan Amount ($)"</span>, <span class="sail-kw">value:</span> <span class="sail-var">fv!row.loanAmount</span>),
+        <span class="sail-kw">a!gridColumn</span>(<span class="sail-kw">label:</span> <span class="sail-str">"Annual Income ($)"</span>, <span class="sail-kw">value:</span> <span class="sail-var">fv!row.annualIncome</span>),
+        <span class="sail-kw">a!gridColumn</span>(<span class="sail-kw">label:</span> <span class="sail-str">"Credit Score"</span>, <span class="sail-kw">value:</span> <span class="sail-var">fv!row.creditScore</span>),
+        <span class="sail-kw">a!gridColumn</span>(<span class="sail-kw">label:</span> <span class="sail-str">"DTI Ratio"</span>, <span class="sail-kw">value:</span> <span class="sail-kw">concat</span>(<span class="sail-var">fv!row.dtiRatio</span>, <span class="sail-str">"%"</span>))
+      }
+    ),
+    <span class="sail-kw">a!sectionLayout</span>(
+      <span class="sail-kw">label:</span> <span class="sail-str">"Underwriter Verdict"</span>,
+      <span class="sail-kw">contents:</span> {
+        <span class="sail-kw">a!radioButtonField</span>(
+          <span class="sail-kw">label:</span> <span class="sail-str">"Decision"</span>,
+          <span class="sail-kw">choiceLabels:</span> {<span class="sail-str">"Approve Loan"</span>, <span class="sail-str">"Reject Loan"</span>},
+          <span class="sail-kw">choiceValues:</span> {<span class="sail-str">"APPROVED"</span>, <span class="sail-str">"REJECTED"</span>},
+          <span class="sail-kw">value:</span> <span class="sail-var">ri!loanApplication.status</span>,
+          <span class="sail-kw">saveInto:</span> <span class="sail-var">ri!loanApplication.status</span>,
+          <span class="sail-kw">required:</span> <span class="sail-num">true()</span>
+        ),
+        <span class="sail-kw">a!paragraphField</span>(
+          <span class="sail-kw">label:</span> <span class="sail-str">"Underwriting Notes"</span>,
+          <span class="sail-kw">placeholder:</span> <span class="sail-str">"Specify rationale for loan approval or rejection..."</span>,
+          <span class="sail-kw">value:</span> <span class="sail-var">ri!loanApplication.statusNotes</span>,
+          <span class="sail-kw">saveInto:</span> <span class="sail-var">ri!loanApplication.statusNotes</span>,
+          <span class="sail-kw">required:</span> <span class="sail-num">true()</span>
+        )
+      }
+    )
+  },
+  <span class="sail-kw">buttons:</span> <span class="sail-kw">a!buttonLayout</span>(
+    <span class="sail-kw">primaryButtons:</span> {
+      <span class="sail-kw">a!buttonWidget</span>(
+        <span class="sail-kw">label:</span> <span class="sail-str">"Submit Verdict"</span>,
+        <span class="sail-kw">submit:</span> <span class="sail-num">true()</span>,
+        <span class="sail-kw">style:</span> <span class="sail-str">"PRIMARY"</span>
+      )
+    }
+  )
+)`;
+
+        // Switch active form
+        function switchForm(formName) {
+            currentActiveForm = formName;
+            document.getElementById('tab-request-form').classList.toggle('active', formName === 'request');
+            document.getElementById('tab-approval-form').classList.toggle('active', formName === 'approval');
+            
+            updateSailCanvasVisibility();
+        }
+
+        // Switch render/code mode
+        function switchMode(mode) {
+            currentViewMode = mode;
+            document.getElementById('switch-render-mode').classList.toggle('active', mode === 'render');
+            document.getElementById('switch-code-mode').classList.toggle('active', mode === 'code');
+            
+            updateSailCanvasVisibility();
+        }
+
+        function updateSailCanvasVisibility() {
+            const renderReq = document.getElementById('sail-render-request');
+            const renderAppr = document.getElementById('sail-render-approval');
+            const codeView = document.getElementById('sail-code-view');
+
+            if (currentViewMode === 'code') {
+                renderReq.style.display = 'none';
+                renderAppr.style.display = 'none';
+                codeView.style.display = 'block';
+                codeView.innerHTML = currentActiveForm === 'request' ? requestFormSailCode : approvalFormSailCode;
+            } else {
+                codeView.style.display = 'none';
+                renderReq.style.display = currentActiveForm === 'request' ? 'block' : 'none';
+                renderAppr.style.display = currentActiveForm === 'approval' ? 'block' : 'none';
+                
+                if (currentActiveForm === 'approval') {
+                    populateApprovalDropdown();
+                }
+            }
+        }
+
+        // Reset inputs
+        function resetAppianForm(form) {
+            if (form === 'request') {
+                document.getElementById('appian-request-form-ui').reset();
+                logSim("Cancelled Loan Request form editing.");
+            } else {
+                document.getElementById('appian-approval-form-ui').reset();
+                document.getElementById('appian-appr-details-section').style.display = 'none';
+                
+                const btn = document.getElementById('appian-submit-verdict-btn');
+                btn.disabled = true;
+                btn.classList.add('appian-btn-disabled');
+                
+                logSim("Reverted underwriter verdict changes.");
+            }
+        }
+
+        // Populate submitted loans inside underwriter selection dropdown
+        async function populateApprovalDropdown() {
+            try {
+                const response = await fetch('/api/loans');
+                if (response.ok) {
+                    const loans = await response.json();
+                    activeLoans = loans;
+                    const select = document.getElementById('appian-appr-select');
+                    
+                    const currentVal = select.value;
+                    select.innerHTML = '<option value="">-- Choose Submitted Loan --</option>';
+                    
+                    loans.forEach(loan => {
+                        const opt = document.createElement('option');
+                        opt.value = loan.id;
+                        opt.textContent = `#${loan.id} - ${loan.applicantName} (${loan.status})`;
+                        select.appendChild(opt);
+                    });
+                    
+                    if (currentVal && loans.some(l => l.id == currentVal)) {
+                        select.value = currentVal;
+                        populateApprovalDetails();
+                    } else {
+                        document.getElementById('appian-appr-details-section').style.display = 'none';
+                        const btn = document.getElementById('appian-submit-verdict-btn');
+                        btn.disabled = true;
+                        btn.classList.add('appian-btn-disabled');
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to populate approval dropdown:", err);
+            }
+        }
+
+        // Populate ReadOnly Grid in Task form based on select list
+        function populateApprovalDetails() {
+            const select = document.getElementById('appian-appr-select');
+            const detailsSec = document.getElementById('appian-appr-details-section');
+            const submitBtn = document.getElementById('appian-submit-verdict-btn');
+            
+            const loanId = select.value;
+            if (!loanId) {
+                detailsSec.style.display = 'none';
+                submitBtn.disabled = true;
+                submitBtn.classList.add('appian-btn-disabled');
+                return;
+            }
+
+            const loan = activeLoans.find(l => l.id == loanId);
+            if (loan) {
+                document.getElementById('td-appr-name').textContent = loan.applicantName;
+                document.getElementById('td-appr-amount').textContent = '$' + loan.loanAmount.toLocaleString();
+                document.getElementById('td-appr-income').textContent = '$' + loan.annualIncome.toLocaleString();
+                document.getElementById('td-appr-score').textContent = loan.creditScore;
+                
+                const dti = loan.dtiRatio || 0;
+                document.getElementById('td-appr-dti').textContent = dti > 0 ? dti + '%' : 'N/A';
+
+                detailsSec.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('appian-btn-disabled');
+                
+                // Set default comments
+                document.getElementById('appian-appr-notes').value = `Credit Score: ${loan.creditScore}. DTI is ${dti > 0 ? dti + '%' : 'N/A'}. Details reviewed on Appian task portal.`;
+            }
+        }
+
+        function logSim(msg) {
+            const consoleEl = document.getElementById('sail-sim-console');
+            const timeEl = document.getElementById('sail-sim-time');
+            
+            const now = new Date().toLocaleTimeString();
+            timeEl.textContent = now;
+            consoleEl.textContent = `[${now}] ${msg}\n` + consoleEl.textContent;
+            consoleEl.scrollTop = 0;
+        }
+
+        // Hook refresh to also update dropdown
+        const originalRefresh = loadLoansTable;
+        async function loadLoansTable() {
+            await originalRefresh();
+            await populateApprovalDropdown();
+        }
 
         // Initial Load
         document.addEventListener('DOMContentLoaded', () => {
@@ -585,6 +1076,81 @@
                 printNextLog();
             } catch (err) {
                 pluginConsole.textContent = "Error running simulation:\n" + err.message;
+            }
+        });
+
+        // 6. Appian SAIL Form Submissions
+        document.getElementById('appian-request-form-ui').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            logSim("Submitting Request Form through Appian Connected System integration...");
+            
+            const payload = {
+                applicantName: document.getElementById('appian-req-name').value,
+                email: document.getElementById('appian-req-email').value,
+                loanAmount: parseFloat(document.getElementById('appian-req-amount').value),
+                annualIncome: parseFloat(document.getElementById('appian-req-income').value),
+                creditScore: parseInt(document.getElementById('appian-req-score').value),
+                purpose: document.getElementById('appian-req-purpose').value,
+                monthlyDebt: parseFloat(document.getElementById('appian-req-debt').value),
+                integrationTypeUsed: "AP_LoanRequestForm (SAIL)"
+            };
+
+            try {
+                const response = await fetch('/api/loans', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    logSim(`Success! Appian Process Variable pv!loanApplication created. Status: ${data.status}. Ref Code: ${data.referenceCode}`);
+                    loadLoansTable();
+                    resetAppianForm('request');
+                } else {
+                    logSim("Failed to submit form. Server returned error.");
+                }
+            } catch (err) {
+                logSim("Submission failed: " + err.message);
+            }
+        });
+
+        document.getElementById('appian-approval-form-ui').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const loanId = document.getElementById('appian-appr-select').value;
+            if (!loanId) return;
+
+            logSim(`Submitting underwriter decision for Loan #${loanId} to Spring REST Integration...`);
+            
+            const decision = document.querySelector('input[name="appian-decision"]:checked').value;
+            const notes = document.getElementById('appian-appr-notes').value;
+
+            const payload = {
+                status: decision,
+                statusNotes: notes,
+                integrationTypeUsed: "AP_LoanApprovalForm (SAIL Task)"
+            };
+
+            try {
+                const response = await fetch(`/api/loans/${loanId}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    logSim(`Success! Underwriter task completed. Decision: ${decision}. Notes logged: "${notes}"`);
+                    loadLoansTable();
+                    
+                    // Clear approval details
+                    document.getElementById('appian-appr-select').value = '';
+                    populateApprovalDetails();
+                } else {
+                    logSim("Error writing decision. Task submission failed.");
+                }
+            } catch (err) {
+                logSim("Task submission failed: " + err.message);
             }
         });
     </script>

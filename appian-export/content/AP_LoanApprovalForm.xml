@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentObject xmlns:a="http://www.appian.com/ae/types/2009" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <content name="AP_LoanApprovalForm" uuid="_a-0000e6a3-18f9-8000-da1e-7f0000014e88_INT_LoanApprovalForm">
+    <a:uuid>_a-0000e6a3-18f9-8000-da1e-7f0000014e88_INT_LoanApprovalForm</a:uuid>
+    <a:name>AP_LoanApprovalForm</a:name>
+    <a:description>Appian SAIL Form for underwriter approval decision task.</a:description>
+    <a:expression><![CDATA[
+a!formLayout(
+  label: "Freddie Mac Underwriting - Manual Review Task",
+  instructions: "Review loan application details, calculated ratios, and submit decision.",
+  contents: {
+    a!readOnlyGridField(
+      label: "Loan Application Details",
+      data: ri!loanApplication,
+      columns: {
+        a!gridColumn(label: "Applicant Name", value: fv!row.applicantName),
+        a!gridColumn(label: "Loan Amount ($)", value: fv!row.loanAmount),
+        a!gridColumn(label: "Annual Income ($)", value: fv!row.annualIncome),
+        a!gridColumn(label: "Credit Score", value: fv!row.creditScore),
+        a!gridColumn(label: "DTI Ratio", value: concat(fv!row.dtiRatio, "%"))
+      }
+    ),
+    a!sectionLayout(
+      label: "Underwriter Verdict",
+      contents: {
+        a!radioButtonField(
+          label: "Decision",
+          choiceLabels: {"Approve Loan", "Reject Loan"},
+          choiceValues: {"APPROVED", "REJECTED"},
+          value: ri!loanApplication.status,
+          saveInto: ri!loanApplication.status,
+          required: true()
+        ),
+        a!paragraphField(
+          label: "Underwriting Notes",
+          placeholder: "Specify rationale for loan approval or rejection...",
+          value: ri!loanApplication.statusNotes,
+          saveInto: ri!loanApplication.statusNotes,
+          required: true()
+        )
+      }
+    )
+  },
+  buttons: a!buttonLayout(
+    primaryButtons: {
+      a!buttonWidget(
+        label: "Submit Verdict",
+        submit: true(),
+        style: "PRIMARY"
+      )
+    }
+  )
+)
+    ]]></a:expression>
+    <a:ruleInputs>
+      <a:ruleInput name="loanApplication" type="tns:AP_LoanApplication" xmlns:tns="urn:com:appian:types:AP"/>
+    </a:ruleInputs>
+    <a:roleMap>
+      <a:role name="Administrator"/>
+      <a:role name="Viewer"/>
+    </a:roleMap>
+  </content>
+</contentObject>

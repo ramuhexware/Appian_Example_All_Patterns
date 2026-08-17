@@ -65,6 +65,17 @@
         <a:name>AP_UnifiedPatternsWorkflow</a:name>
         <a:uuid>c1234567-1234-abcd-abcd-1234567890ab</a:uuid>
       </a:associatedObject>
+      <!-- Interfaces -->
+      <a:associatedObject>
+        <a:type>content</a:type>
+        <a:name>AP_LoanRequestForm</a:name>
+        <a:uuid>_a-0000e6a3-18f9-8000-da1e-7f0000014e88_INT_LoanRequestForm</a:uuid>
+      </a:associatedObject>
+      <a:associatedObject>
+        <a:type>content</a:type>
+        <a:name>AP_LoanApprovalForm</a:name>
+        <a:uuid>_a-0000e6a3-18f9-8000-da1e-7f0000014e88_INT_LoanApprovalForm</a:uuid>
+      </a:associatedObject>
     </a:associatedObjects>
     <a:roleMap>
       <a:role name="Administrator"/>

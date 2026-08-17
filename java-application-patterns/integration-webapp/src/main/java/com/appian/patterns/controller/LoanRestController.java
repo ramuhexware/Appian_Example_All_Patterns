@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/loans")
@@ -27,6 +28,16 @@ public class LoanRestController {
         }
         Loan savedLoan = loanService.createLoan(loan);
         return new ResponseEntity<>(savedLoan, HttpStatus.CREATED);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<Loan> updateLoanStatus(@PathVariable Long id, @RequestBody Map<String, String> payload) {
+        String status = payload.get("status");
+        String notes = payload.get("statusNotes");
+        String integration = payload.getOrDefault("integrationTypeUsed", "REST_PATCH");
+        return loanService.updateLoanStatus(id, status, notes, integration)
+                .map(loan -> new ResponseEntity<>(loan, HttpStatus.OK))
+                .orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 
     @GetMapping("/{id}")

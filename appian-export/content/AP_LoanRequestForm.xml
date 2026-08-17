@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentObject xmlns:a="http://www.appian.com/ae/types/2009" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <content name="AP_LoanRequestForm" uuid="_a-0000e6a3-18f9-8000-da1e-7f0000014e88_INT_LoanRequestForm">
+    <a:uuid>_a-0000e6a3-18f9-8000-da1e-7f0000014e88_INT_LoanRequestForm</a:uuid>
+    <a:name>AP_LoanRequestForm</a:name>
+    <a:description>Appian SAIL Form for initiating loan underwriting request.</a:description>
+    <a:expression><![CDATA[
+a!formLayout(
+  label: "Freddie Mac - Underwriting Loan Request",
+  instructions: "Submit applicant financial credentials for mortgage underwriting.",
+  contents: {
+    a!sectionLayout(
+      label: "Applicant Details",
+      contents: {
+        a!columnsLayout(
+          columns: {
+            a!columnLayout(
+              contents: {
+                a!textField(
+                  label: "Applicant Name",
+                  value: ri!loanApplication.applicantName,
+                  saveInto: ri!loanApplication.applicantName,
+                  required: true()
+                ),
+                a!textField(
+                  label: "Email Address",
+                  value: ri!loanApplication.email,
+                  saveInto: ri!loanApplication.email,
+                  required: true()
+                )
+              }
+            ),
+            a!columnLayout(
+              contents: {
+                a!dropdownField(
+                  label: "Loan Purpose",
+                  placeholder: "--- Select Purpose ---",
+                  choiceLabels: {"Purchase", "Refinance", "Construction"},
+                  choiceValues: {"Purchase", "Refinance", "Construction"},
+                  value: ri!loanApplication.purpose,
+                  saveInto: ri!loanApplication.purpose,
+                  required: true()
+                )
+              }
+            )
+          }
+        )
+      }
+    ),
+    a!sectionLayout(
+      label: "Financial Credentials",
+      contents: {
+        a!columnsLayout(
+          columns: {
+            a!columnLayout(
+              contents: {
+                a!integerField(
+                  label: "Credit Score",
+                  value: ri!loanApplication.creditScore,
+                  saveInto: ri!loanApplication.creditScore,
+                  required: true()
+                ),
+                a!floatingPointField(
+                  label: "Loan Amount ($)",
+                  value: ri!loanApplication.loanAmount,
+                  saveInto: ri!loanApplication.loanAmount,
+                  required: true()
+                )
+              }
+            ),
+            a!columnLayout(
+              contents: {
+                a!floatingPointField(
+                  label: "Annual Income ($)",
+                  value: ri!loanApplication.annualIncome,
+                  saveInto: ri!loanApplication.annualIncome,
+                  required: true()
+                ),
+                a!floatingPointField(
+                  label: "Monthly Debt ($)",
+                  value: ri!loanApplication.monthlyDebt,
+                  saveInto: ri!loanApplication.monthlyDebt,
+                  required: true()
+                )
+              }
+            )
+          }
+        )
+      }
+    )
+  },
+  buttons: a!buttonLayout(
+    primaryButtons: {
+      a!buttonWidget(
+        label: "Submit Loan Request",
+        submit: true(),
+        style: "PRIMARY"
+      )
+    }
+  )
+)
+    ]]></a:expression>
+    <a:ruleInputs>
+      <a:ruleInput name="loanApplication" type="tns:AP_LoanApplication" xmlns:tns="urn:com:appian:types:AP"/>
+    </a:ruleInputs>
+    <a:roleMap>
+      <a:role name="Administrator"/>
+      <a:role name="Viewer"/>
+    </a:roleMap>
+  </content>
+</contentObject>
