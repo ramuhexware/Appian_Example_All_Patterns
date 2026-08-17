@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <integration>
+        <name>AP_SubmitLoanJAR</name>
+        <uuid>_a-0000e6a3-18f9-8000-da1e-7f0000014e88_INT_SubmitLoanJAR</uuid>
+        <description>Submits loan details utilizing classes from custom utilities JAR helper functions</description>
+        <connectedSystemUuid>0c2bde29-798e-4a61-9c17-dcf3dbb07cf0</connectedSystemUuid>
+        <integrationTemplateKey>FreddieMacJarConnectorIntegration</integrationTemplateKey>
+        <templateId>FreddieMacJarConnectorIntegration</templateId>
+        <method>POST</method>
+        <relativePath>/api/loans</relativePath>
+        <body>
+            <type>EXPRESSION</type>
+            <expression>
+                a!toJson(
+                  value: {
+                    applicantName: ri!loanApplication.applicantName,
+                    loanAmount: ri!loanApplication.loanAmount,
+                    annualIncome: ri!loanApplication.annualIncome,
+                    creditScore: ri!loanApplication.creditScore,
+                    purpose: ri!loanApplication.purpose,
+                    email: ri!loanApplication.email,
+                    monthlyDebt: ri!loanApplication.monthlyDebt,
+                    integrationTypeUsed: "CUSTOM_JAR"
+                  }
+                )
+            </expression>
+        </body>
+    </integration>
+</contentHaul>

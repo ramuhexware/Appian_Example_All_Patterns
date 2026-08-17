@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<appian-plugin name="FreddieMac Underwriting Plugin Suite">
+  <plugin-info>
+    <description>Custom Smart Service and Expression Functions for Freddie Mac Underwriting Gateway.</description>
+    <vendor name="Freddie Mac" url="https://www.freddiemac.com"/>
+    <version>1.0.0</version>
+  </plugin-info>
+  
+  <!-- Custom Smart Service -->
+  <smart-service class="com.freddiemac.appian.plugins.UnderwritingSmartService" 
+                 key="UnderwritingSmartService" 
+                 name="Freddie Mac Underwriting Service">
+    <description>Submits a loan application to Freddie Mac's underwriting system and retrieves decision status.</description>
+  </smart-service>
+
+  <!-- Custom Expression Functions Group -->
+  <function-group class="com.freddiemac.appian.plugins.FreddieMacFunctions"
+                  key="FreddieMacFunctionsGroup"
+                  name="Freddie Mac Expression Functions">
+    <description>Custom expression functions for Freddie Mac mortgage calculations.</description>
+    <function name="fmcCalculateDebtToIncomeRatio" key="fmcCalculateDebtToIncomeRatio"/>
+    <function name="fmcFormatReferenceNumber" key="fmcFormatReferenceNumber"/>
+  </function-group>
+</appian-plugin>

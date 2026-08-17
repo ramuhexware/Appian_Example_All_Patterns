@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://freddiemac.com/loan-orchestration/soap"
+           xmlns:tns="http://freddiemac.com/loan-orchestration/soap"
+           elementFormDefault="qualified">
+
+    <!-- SOAP Request for Loan Details -->
+    <xs:element name="getLoanDetailsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="loanId" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- SOAP Response for Loan Details -->
+    <xs:element name="getLoanDetailsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="loanId" type="xs:long"/>
+                <xs:element name="applicantName" type="xs:string"/>
+                <xs:element name="amount" type="xs:double"/>
+                <xs:element name="creditScore" type="xs:int"/>
+                <xs:element name="status" type="xs:string"/>
+                <xs:element name="statusNotes" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- SOAP Request for Credit Evaluation -->
+    <xs:element name="evaluateLoanCreditRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="applicantName" type="xs:string"/>
+                <xs:element name="email" type="xs:string"/>
+                <xs:element name="loanAmount" type="xs:double"/>
+                <xs:element name="annualIncome" type="xs:double"/>
+                <xs:element name="creditScore" type="xs:int"/>
+                <xs:element name="purpose" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- SOAP Response for Credit Evaluation -->
+    <xs:element name="evaluateLoanCreditResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="loanId" type="xs:long"/>
+                <xs:element name="creditScore" type="xs:int"/>
+                <xs:element name="status" type="xs:string"/>
+                <xs:element name="statusNotes" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

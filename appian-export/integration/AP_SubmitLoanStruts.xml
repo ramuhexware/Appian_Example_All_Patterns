@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<integrationObject xmlns:a="http://www.appian.com/ae/types/2009" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <integration name="AP_SubmitLoanStruts" uuid="f5bc7a3f-1234-abcd-abcd-9876543210ab">
+    <a:uuid>f5bc7a3f-1234-abcd-abcd-9876543210ab</a:uuid>
+    <a:name>AP_SubmitLoanStruts</a:name>
+    <a:description>Sends a POST request to submit a loan via Struts 2 MVC Action</a:description>
+    <a:connectedSystemUuid>0c2bde29-798e-4a61-9c17-dcf3dbb07cf0</a:connectedSystemUuid>
+    <a:properties>
+      <a:property>
+        <a:name>method</a:name>
+        <a:value xsi:type="xsd:string">POST</a:value>
+      </a:property>
+      <a:property>
+        <a:name>path</a:name>
+        <a:value xsi:type="xsd:string">/struts/loanAction.action</a:value>
+      </a:property>
+      <a:property>
+        <a:name>queryParameters</a:name>
+        <a:value xsi:type="a:Dictionary">
+          <a:pair>
+            <a:key>applicantName</a:key>
+            <a:value xsi:type="xsd:string">ri!loanApplication.applicantName</a:value>
+          </a:pair>
+          <a:pair>
+            <a:key>email</a:key>
+            <a:value xsi:type="xsd:string">ri!loanApplication.email</a:value>
+          </a:pair>
+          <a:pair>
+            <a:key>loanAmount</a:key>
+            <a:value xsi:type="xsd:string">tostring(ri!loanApplication.loanAmount)</a:value>
+          </a:pair>
+          <a:pair>
+            <a:key>annualIncome</a:key>
+            <a:value xsi:type="xsd:string">tostring(ri!loanApplication.annualIncome)</a:value>
+          </a:pair>
+          <a:pair>
+            <a:key>creditScore</a:key>
+            <a:value xsi:type="xsd:string">tostring(ri!loanApplication.creditScore)</a:value>
+          </a:pair>
+          <a:pair>
+            <a:key>purpose</a:key>
+            <a:value xsi:type="xsd:string">ri!loanApplication.purpose</a:value>
+          </a:pair>
+        </a:value>
+      </a:property>
+      <a:property>
+        <a:name>timeout</a:name>
+        <a:value xsi:type="xsd:int">10000</a:value>
+      </a:property>
+    </a:properties>
+    <a:ruleInputs>
+      <a:ruleInput name="loanApplication" type="tns:AP_LoanApplication" xmlns:tns="urn:com:appian:types:AP"/>
+    </a:ruleInputs>
+    <a:roleMap>
+      <a:role name="Administrator"/>
+      <a:role name="Viewer"/>
+    </a:roleMap>
+  </integration>
+</integrationObject>

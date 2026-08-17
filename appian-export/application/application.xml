@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<applicationObject xmlns:a="http://www.appian.com/ae/types/2009" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <application name="AP_ExampleAllPatterns" uuid="a4dbde29-798e-4a61-9c17-dcf3dbb07cf9">
+    <a:uuid>a4dbde29-798e-4a61-9c17-dcf3dbb07cf9</a:uuid>
+    <a:name>Appian Example All Patterns</a:name>
+    <a:description>Appian integration package showcasing REST, SOAP, Servlets, JARs, Plugins, and Struts actions.</a:description>
+    <a:version>1.0.0</a:version>
+    <a:associatedObjects>
+      <!-- Custom Data Type -->
+      <a:associatedObject>
+        <a:type>datatype</a:type>
+        <a:name>AP_LoanApplication</a:name>
+        <a:namespace>urn:com:appian:types:AP</a:namespace>
+      </a:associatedObject>
+      <!-- Connected System -->
+      <a:associatedObject>
+        <a:type>connectedSystem</a:type>
+        <a:name>AP_HTTP_ConnectedSystem</a:name>
+        <a:uuid>0c2bde29-798e-4a61-9c17-dcf3dbb07cf0</a:uuid>
+      </a:associatedObject>
+      <!-- Integrations -->
+      <a:associatedObject>
+        <a:type>integration</a:type>
+        <a:name>AP_SubmitLoanREST</a:name>
+        <a:uuid>e4db3fe1-35b8-4d51-9689-a9a7a9de5641</a:uuid>
+      </a:associatedObject>
+      <a:associatedObject>
+        <a:type>integration</a:type>
+        <a:name>AP_GetLoanREST</a:name>
+        <a:uuid>b19c8f0f-8c31-4a5f-9e12-d2a9a8be1234</a:uuid>
+      </a:associatedObject>
+      <a:associatedObject>
+        <a:type>integration</a:type>
+        <a:name>AP_SubmitLoanSOAP</a:name>
+        <a:uuid>e4db3fe1-35b8-4d51-9689-a9a7a9de5642</a:uuid>
+      </a:associatedObject>
+      <a:associatedObject>
+        <a:type>integration</a:type>
+        <a:name>AP_GetLoanSOAP</a:name>
+        <a:uuid>e4db3fe1-35b8-4d51-9689-a9a7a9de5643</a:uuid>
+      </a:associatedObject>
+      <a:associatedObject>
+        <a:type>integration</a:type>
+        <a:name>AP_SubmitLoanPlugin</a:name>
+        <a:uuid>_a-0000e6a3-18f9-8000-da1e-7f0000014e88_INT_SubmitLoanPlugin</a:uuid>
+      </a:associatedObject>
+      <a:associatedObject>
+        <a:type>integration</a:type>
+        <a:name>AP_SubmitLoanJAR</a:name>
+        <a:uuid>_a-0000e6a3-18f9-8000-da1e-7f0000014e88_INT_SubmitLoanJAR</a:uuid>
+      </a:associatedObject>
+      <a:associatedObject>
+        <a:type>integration</a:type>
+        <a:name>AP_ITSetupServlet</a:name>
+        <a:uuid>d19c8f0f-8c31-4a5f-9e12-d2a9a8be5678</a:uuid>
+      </a:associatedObject>
+      <a:associatedObject>
+        <a:type>integration</a:type>
+        <a:name>AP_SubmitLoanStruts</a:name>
+        <a:uuid>f5bc7a3f-1234-abcd-abcd-9876543210ab</a:uuid>
+      </a:associatedObject>
+      <!-- Process Model -->
+      <a:associatedObject>
+        <a:type>processModel</a:type>
+        <a:name>AP_UnifiedPatternsWorkflow</a:name>
+        <a:uuid>c1234567-1234-abcd-abcd-1234567890ab</a:uuid>
+      </a:associatedObject>
+    </a:associatedObjects>
+    <a:roleMap>
+      <a:role name="Administrator"/>
+      <a:role name="Viewer"/>
+    </a:roleMap>
+  </application>
+</applicationObject>

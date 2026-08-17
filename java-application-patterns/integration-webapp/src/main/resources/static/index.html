@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appian Integration Patterns Showcase</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Appian Integration Patterns Showcase</h1>
+            <p>Interactive playground demonstrating REST, SOAP, Web Servlets, Struts 2 actions, Appian OSGi Plugins, and Custom JAR extensions. Built for Freddie Mac underwriting research.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- REST API Card -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        REST Integration
+                    </div>
+                    <span class="badge badge-rest">REST (JSON)</span>
+                </div>
+                <form id="rest-form">
+                    <div class="form-group">
+                        <label>Applicant Name</label>
+                        <input type="text" id="rest-name" value="Jane Doe" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Loan Amount ($)</label>
+                            <input type="number" id="rest-amount" value="300000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Annual Income ($)</label>
+                            <input type="number" id="rest-income" value="85000" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Credit Score</label>
+                            <input type="number" id="rest-score" value="710" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Purpose</label>
+                            <select id="rest-purpose">
+                                <option value="Purchase">Purchase</option>
+                                <option value="Refinance">Refinance</option>
+                                <option value="Construction">Construction</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">
+                        <i class="fa-solid fa-paper-plane"></i> Submit REST Request
+                    </button>
+                </form>
+                <div class="output-area">
+                    <div class="output-label">
+                        <span>REST JSON Response</span>
+                        <span id="rest-time"></span>
+                    </div>
+                    <div id="rest-console" class="console json">Waiting for request...</div>
+                </div>
+            </div>
+
+            <!-- SOAP Service Card -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fa-solid fa-cubes"></i>
+                        SOAP Web Service
+                    </div>
+                    <span class="badge badge-soap">SOAP (XML)</span>
+                </div>
+                <form id="soap-form">
+                    <div class="form-group">
+                        <label>Applicant Name</label>
+                        <input type="text" id="soap-name" value="Michael Chang" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Loan Amount ($)</label>
+                            <input type="number" id="soap-amount" value="450000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Annual Income ($)</label>
+                            <input type="number" id="soap-income" value="120000" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Credit Score</label>
+                            <input type="number" id="soap-score" value="680" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Purpose</label>
+                            <select id="soap-purpose">
+                                <option value="Purchase">Purchase</option>
+                                <option value="Refinance">Refinance</option>
+                                <option value="Construction">Construction</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-purple">
+                        <i class="fa-solid fa-code"></i> Submit SOAP Request
+                    </button>
+                </form>
+                <div class="output-area">
+                    <div class="output-label">
+                        <span>SOAP XML Response</span>
+                        <a href="/ws/loans.wsdl" target="_blank" style="color: var(--accent-purple); text-decoration: none;">View WSDL</a>
+                    </div>
+                    <div id="soap-console" class="console xml">Waiting for request...</div>
+                </div>
+            </div>
+
+            <!-- Struts 2 Card -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fa-solid fa-network-wired"></i>
+                        Struts 2 Action
+                    </div>
+                    <span class="badge badge-struts">Struts MVC</span>
+                </div>
+                <form id="struts-form">
+                    <div class="form-group">
+                        <label>Applicant Name</label>
+                        <input type="text" id="struts-name" value="Sarah Jenkins" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Loan Amount ($)</label>
+                            <input type="number" id="struts-amount" value="280000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Annual Income ($)</label>
+                            <input type="number" id="struts-income" value="72000" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Credit Score</label>
+                            <input type="number" id="struts-score" value="580" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Purpose</label>
+                            <select id="struts-purpose">
+                                <option value="Purchase">Purchase</option>
+                                <option value="Refinance">Refinance</option>
+                                <option value="Construction">Construction</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" style="background: linear-gradient(135deg, #e63946, #b5179e); box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);">
+                        <i class="fa-solid fa-microchip"></i> Invoke Struts Action
+                    </button>
+                </form>
+                <div class="output-area">
+                    <div class="output-label">
+                        <span>Struts Action Response</span>
+                        <span>/struts/loanAction.action</span>
+                    </div>
+                    <div id="struts-console" class="console json">Waiting for request...</div>
+                </div>
+            </div>
+
+            <!-- Web Servlet Card -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fa-solid fa-server"></i>
+                        Legacy Web Servlets
+                    </div>
+                    <span class="badge badge-servlet">Servlets</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 15px; flex-grow: 1;">
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 10px;">
+                        Direct servlet mappings are common in legacy Appian integrations for quick HTTP POST notifications.
+                    </p>
+                    <div class="form-group">
+                        <label>Setup Parameters</label>
+                        <input type="text" id="servlet-name" value="Developer Workstation" placeholder="Workspace Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Notification Email</label>
+                        <input type="email" id="servlet-email" value="it-dev@freddiemac.com">
+                    </div>
+                    <div class="form-row">
+                        <button type="button" id="btn-servlet-it" class="btn btn-outline">
+                            <i class="fa-solid fa-wrench"></i> Run IT Setup
+                        </button>
+                        <button type="button" id="btn-servlet-hr" class="btn btn-outline">
+                            <i class="fa-solid fa-user-check"></i> Run HR Review
+                        </button>
+                    </div>
+                    <div class="output-area" style="margin-top: 15px;">
+                        <div class="output-label">
+                            <span>Servlet Log Output</span>
+                        </div>
+                        <div id="servlet-console" class="console" style="color: var(--accent-emerald);">Waiting for servlet triggers...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appian Custom Plugin Simulation Card -->
+            <div class="panel" style="grid-column: span 2;">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                        Appian Custom Plugin Simulation (JVM JAR Execution)
+                    </div>
+                    <span class="badge badge-plugin">Suite API Plugin</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px;">
+                    <div>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 20px;">
+                            Appian custom smart services package as <strong>JAR</strong> plugins loaded by Appian OSGi framework. 
+                            This runner simulates how Appian reflectively loads the built JAR, sets inputs, runs the smart service, uses expression functions, and maps outputs.
+                        </p>
+                        <form id="plugin-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Applicant Name</label>
+                                    <input type="text" id="plugin-name" value="Richard Hendricks" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="plugin-email" value="richard@piedpiper.com" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Loan Amount ($)</label>
+                                    <input type="number" id="plugin-amount" value="500000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Annual Income ($)</label>
+                                    <input type="number" id="plugin-income" value="150000" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Credit Score</label>
+                                    <input type="number" id="plugin-score" value="780" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Monthly Debt ($)</label>
+                                    <input type="number" id="plugin-debt" value="2500" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Purpose</label>
+                                <select id="plugin-purpose">
+                                    <option value="Purchase">Purchase</option>
+                                    <option value="Refinance">Refinance</option>
+                                    <option value="Construction">Construction</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn" style="background: linear-gradient(135deg, #ff9f1c, #ff5400); box-shadow: 0 4px 15px rgba(255, 159, 28, 0.3);">
+                                <i class="fa-solid fa-play"></i> Run Plugin Simulation
+                            </button>
+                        </form>
+                    </div>
+                    <div class="output-area">
+                        <div class="output-label">
+                            <span>Appian JVM Execution Logs</span>
+                            <span style="color: var(--accent-emerald);">COM.APPIANCORP.SUITEAPI</span>
+                        </div>
+                        <div id="plugin-console" class="console simulation">Ready to run JVM Loader classloader simulation...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appian Export Download Card -->
+            <div class="panel export-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fa-solid fa-file-zipper"></i>
+                        Appian Export Package
+                    </div>
+                    <span class="badge" style="background: rgba(255,255,255,0.1); color: #fff;">Low-Code</span>
+                </div>
+                <div class="export-details">
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+                        This pre-configured export package bundles the Appian application XML configurations. Load it directly into Appian to test:
+                    </p>
+                    <div class="export-item">
+                        <i class="fa-regular fa-square-check"></i>
+                        <span>Custom Data Type: <strong>AP_LoanApplication</strong> (CDT)</span>
+                    </div>
+                    <div class="export-item">
+                        <i class="fa-regular fa-square-check"></i>
+                        <span>Connected System: <strong>AP_HTTP_ConnectedSystem</strong></span>
+                    </div>
+                    <div class="export-item">
+                        <i class="fa-regular fa-square-check"></i>
+                        <span>Integrations for REST, Struts, SOAP & Servlets</span>
+                    </div>
+                    <div class="export-item">
+                        <i class="fa-regular fa-square-check"></i>
+                        <span>Workflow Process Model orchestrator</span>
+                    </div>
+                </div>
+                <div style="margin-top: auto;">
+                    <a href="/api/export/download" class="btn" style="background: linear-gradient(135deg, #00f5d4, #00bbf9); box-shadow: 0 4px 15px rgba(0, 245, 212, 0.3); text-decoration: none; color: #1a1b35;">
+                        <i class="fa-solid fa-download"></i> Download Appian Export ZIP
+                    </a>
+                </div>
+            </div>
+
+            <!-- Loan Database Grid -->
+            <div class="panel table-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fa-solid fa-database"></i>
+                        In-Memory Loan Underwriting Database
+                    </div>
+                    <button id="btn-refresh-loans" class="btn btn-outline" style="width: auto; padding: 8px 16px; font-size: 0.85rem;">
+                        <i class="fa-solid fa-arrows-rotate"></i> Refresh Grid
+                    </button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Loan ID</th>
+                                <th>Reference Code</th>
+                                <th>Applicant</th>
+                                <th>Amount</th>
+                                <th>Credit Score</th>
+                                <th>DTI %</th>
+                                <th>Integration Channel</th>
+                                <th>Status</th>
+                                <th>Underwriting Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loan-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const restForm = document.getElementById('rest-form');
+        const restConsole = document.getElementById('rest-console');
+        const soapForm = document.getElementById('soap-form');
+        const soapConsole = document.getElementById('soap-console');
+        const strutsForm = document.getElementById('struts-form');
+        const strutsConsole = document.getElementById('struts-console');
+        const btnServletIt = document.getElementById('btn-servlet-it');
+        const btnServletHr = document.getElementById('btn-servlet-hr');
+        const servletConsole = document.getElementById('servlet-console');
+        const pluginForm = document.getElementById('plugin-form');
+        const pluginConsole = document.getElementById('plugin-console');
+        const loanTableBody = document.getElementById('loan-table-body');
+        const btnRefreshLoans = document.getElementById('btn-refresh-loans');
+
+        // Initial Load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLoansTable();
+        });
+
+        btnRefreshLoans.addEventListener('click', loadLoansTable);
+
+        // Load Loans Table
+        async function loadLoansTable() {
+            try {
+                const response = await fetch('/api/loans');
+                if (response.ok) {
+                    const loans = await response.json();
+                    loanTableBody.innerHTML = '';
+                    if (loans.length === 0) {
+                        loanTableBody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: var(--text-muted);">No records found.</td></tr>';
+                        return;
+                    }
+                    loans.forEach(loan => {
+                        let statusClass = 'status-review';
+                        if (loan.status === 'APPROVED') statusClass = 'status-approved';
+                        if (loan.status === 'REJECTED') statusClass = 'status-rejected';
+
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>#${loan.id}</strong></td>
+                            <td><code style="color: var(--accent-blue); font-family: 'JetBrains Mono', monospace;">${loan.referenceCode}</code></td>
+                            <td>${loan.applicantName}<br><small style="color: var(--text-muted);">${loan.email}</small></td>
+                            <td>$${loan.loanAmount.toLocaleString()}</td>
+                            <td>${loan.creditScore}</td>
+                            <td>${loan.dtiRatio ? loan.dtiRatio + '%' : 'N/A'}</td>
+                            <td><span style="font-size:0.8rem; font-family:monospace; color:var(--text-secondary); background:rgba(255,255,255,0.05); padding: 3px 6px; border-radius:4px;">${loan.integrationTypeUsed}</span></td>
+                            <td><span class="status-badge ${statusClass}">${loan.status}</span></td>
+                            <td style="font-size: 0.85rem; color: var(--text-secondary);">${loan.statusNotes}</td>
+                        `;
+                        loanTableBody.appendChild(tr);
+                    });
+                }
+            } catch (err) {
+                console.error("Failed to load loans: ", err);
+            }
+        }
+
+        // 1. Submit REST
+        restForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            restConsole.textContent = "Sending REST Request...";
+            
+            const payload = {
+                applicantName: document.getElementById('rest-name').value,
+                loanAmount: parseFloat(document.getElementById('rest-amount').value),
+                annualIncome: parseFloat(document.getElementById('rest-income').value),
+                creditScore: parseInt(document.getElementById('rest-score').value),
+                purpose: document.getElementById('rest-purpose').value,
+                email: 'rest-user@example.com'
+            };
+
+            try {
+                const response = await fetch('/api/loans', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                restConsole.textContent = JSON.stringify(data, null, 2);
+                document.getElementById('rest-time').textContent = new Date().toLocaleTimeString();
+                loadLoansTable();
+            } catch (err) {
+                restConsole.textContent = "Error: " + err.message;
+            }
+        });
+
+        // 2. Submit SOAP
+        soapForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            soapConsole.textContent = "Sending SOAP request Envelope...";
+
+            const name = document.getElementById('soap-name').value;
+            const amount = document.getElementById('soap-amount').value;
+            const income = document.getElementById('soap-income').value;
+            const score = document.getElementById('soap-score').value;
+            const purpose = document.getElementById('soap-purpose').value;
+            const email = "soap-user@example.com";
+
+            const soapRequest = `<?xml version="1.0" encoding="utf-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://freddiemac.com/loan-orchestration/soap">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soap:evaluateLoanCreditRequest>
+         <soap:applicantName>${name}</soap:applicantName>
+         <soap:email>${email}</soap:email>
+         <soap:loanAmount>${amount}</soap:loanAmount>
+         <soap:annualIncome>${income}</soap:annualIncome>
+         <soap:creditScore>${score}</soap:creditScore>
+         <soap:purpose>${purpose}</soap:purpose>
+      </soap:evaluateLoanCreditRequest>
+   </soapenv:Body>
+</soapenv:Envelope>`;
+
+            try {
+                const response = await fetch('/ws', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/xml' },
+                    body: soapRequest
+                });
+                const xmlText = await response.text();
+                
+                // Format XML slightly for readability
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+                const serializer = new XMLSerializer();
+                const formattedXml = serializer.serializeToString(xmlDoc);
+                
+                // Regular expression format hack for display
+                soapConsole.textContent = formattedXml.replace(/>\s*</g, '>\n<');
+                loadLoansTable();
+            } catch (err) {
+                soapConsole.textContent = "Error: " + err.message;
+            }
+        });
+
+        // 3. Submit Struts 2
+        strutsForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            strutsConsole.textContent = "Invoking Struts Action...";
+
+            const name = document.getElementById('struts-name').value;
+            const amount = document.getElementById('struts-amount').value;
+            const income = document.getElementById('struts-income').value;
+            const score = document.getElementById('struts-score').value;
+            const purpose = document.getElementById('struts-purpose').value;
+
+            // Form data serialization
+            const params = new URLSearchParams();
+            params.append('applicantName', name);
+            params.append('email', 'struts-user@example.com');
+            params.append('loanAmount', amount);
+            params.append('annualIncome', income);
+            params.append('creditScore', score);
+            params.append('purpose', purpose);
+
+            try {
+                const response = await fetch('/struts/loanAction.action', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: params
+                });
+                const data = await response.json();
+                strutsConsole.textContent = JSON.stringify(data, null, 2);
+                loadLoansTable();
+            } catch (err) {
+                strutsConsole.textContent = "Error: " + err.message;
+            }
+        });
+
+        // 4. Servlets
+        btnServletIt.addEventListener('click', () => callServlet('/servlet/it-setup'));
+        btnServletHr.addEventListener('click', () => callServlet('/servlet/hr-review'));
+
+        async function callServlet(url) {
+            servletConsole.textContent = `Hitting Web Servlet at ${url}...`;
+            const name = document.getElementById('servlet-name').value;
+            const email = document.getElementById('servlet-email').value;
+
+            const params = new URLSearchParams();
+            params.append('applicantName', name);
+            params.append('email', email);
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: params
+                });
+                const data = await response.json();
+                servletConsole.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                servletConsole.textContent = "Error: " + err.message;
+            }
+        }
+
+        // 5. Plugin Simulation
+        pluginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            pluginConsole.textContent = "Loading Appian JAR Plugin in JVM...\n";
+
+            const payload = {
+                applicantName: document.getElementById('plugin-name').value,
+                email: document.getElementById('plugin-email').value,
+                loanAmount: parseFloat(document.getElementById('plugin-amount').value),
+                annualIncome: parseFloat(document.getElementById('plugin-income').value),
+                creditScore: parseInt(document.getElementById('plugin-score').value),
+                purpose: document.getElementById('plugin-purpose').value,
+                monthlyDebt: parseFloat(document.getElementById('plugin-debt').value)
+            };
+
+            try {
+                const response = await fetch('/api/simulation/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                
+                // Display logs sequentially to simulate action
+                pluginConsole.textContent = '';
+                let index = 0;
+                function printNextLog() {
+                    if (index < data.logs.length) {
+                        pluginConsole.textContent += data.logs[index] + '\n';
+                        pluginConsole.scrollTop = pluginConsole.scrollHeight;
+                        index++;
+                        setTimeout(printNextLog, 150); // Speed of simulation printout
+                    } else {
+                        pluginConsole.textContent += "\n[SIMULATOR] Done. Submissions updated in database.";
+                        loadLoansTable();
+                    }
+                }
+                printNextLog();
+            } catch (err) {
+                pluginConsole.textContent = "Error running simulation:\n" + err.message;
+            }
+        });
+    </script>
+</body>
+</html>

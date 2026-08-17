@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.appian.patterns</groupId>
+        <artifactId>java-application-patterns</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>appian-plugin</artifactId>
+    <version>1.0.0</version>
+    <name>appian-plugin</name>
+    <description>Appian custom OSGi plugin containing Smart Service and custom Expression Functions</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.appian.patterns</groupId>
+            <artifactId>appian-mock-sdk</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- For HttpClient support (in JDK 11+) -->
+    </dependencies>
+
+</project>

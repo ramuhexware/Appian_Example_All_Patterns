@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<integrationObject xmlns:a="http://www.appian.com/ae/types/2009" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <integration name="AP_GetLoanSOAP" uuid="e4db3fe1-35b8-4d51-9689-a9a7a9de5643">
+    <a:uuid>e4db3fe1-35b8-4d51-9689-a9a7a9de5643</a:uuid>
+    <a:name>AP_GetLoanSOAP</a:name>
+    <a:description>Sends a SOAP getLoanDetailsRequest to retrieve loan details by ID via SOAP Web Service</a:description>
+    <a:connectedSystemUuid>0c2bde29-798e-4a61-9c17-dcf3dbb07cf0</a:connectedSystemUuid>
+    <a:properties>
+      <a:property>
+        <a:name>wsdlUrl</a:name>
+        <a:value xsi:type="xsd:string">http://localhost:8080/ws/loans.wsdl</a:value>
+      </a:property>
+      <a:property>
+        <a:name>operation</a:name>
+        <a:value xsi:type="xsd:string">getLoanDetails</a:value>
+      </a:property>
+      <a:property>
+        <a:name>soapAction</a:name>
+        <a:value xsi:type="xsd:string">getLoanDetailsRequest</a:value>
+      </a:property>
+      <a:property>
+        <a:name>envelope</a:name>
+        <a:value xsi:type="xsd:string">&lt;soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://freddiemac.com/loan-orchestration/soap"&gt;
+   &lt;soapenv:Header/&gt;
+   &lt;soapenv:Body&gt;
+      &lt;soap:getLoanDetailsRequest&gt;
+         &lt;soap:loanId&gt;{ri!loanId}&lt;/soap:loanId&gt;
+      &lt;/soap:getLoanDetailsRequest&gt;
+   &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;</a:value>
+      </a:property>
+      <a:property>
+        <a:name>timeout</a:name>
+        <a:value xsi:type="xsd:int">10000</a:value>
+      </a:property>
+    </a:properties>
+    <a:ruleInputs>
+      <a:ruleInput name="loanId" type="xsd:int"/>
+    </a:ruleInputs>
+    <a:roleMap>
+      <a:role name="Administrator"/>
+      <a:role name="Viewer"/>
+    </a:roleMap>
+  </integration>
+</integrationObject>

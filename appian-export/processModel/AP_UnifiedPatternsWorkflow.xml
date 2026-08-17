@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<processModelObject xmlns:a="http://www.appian.com/ae/types/2009" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <processModel name="AP_UnifiedPatternsWorkflow" uuid="c1234567-1234-abcd-abcd-1234567890ab">
+    <a:uuid>c1234567-1234-abcd-abcd-1234567890ab</a:uuid>
+    <a:name>AP_UnifiedPatternsWorkflow</a:name>
+    <a:description>Unified Process Model utilizing Custom Smart Services, Expression Functions, REST, SOAP, Servlets, and Struts actions.</a:description>
+    <a:processVariables>
+      <a:processVariable name="loanApplication" type="tns:AP_LoanApplication" xmlns:tns="urn:com:appian:types:AP">
+        <a:description>Data of the current loan application</a:description>
+        <a:isParameter>true</a:isParameter>
+      </a:processVariable>
+      <a:processVariable name="loanId" type="xsd:long"/>
+      <a:processVariable name="evaluationStatus" type="xsd:string"/>
+      <a:processVariable name="evaluationNotes" type="xsd:string"/>
+      <a:processVariable name="formattedCode" type="xsd:string"/>
+    </a:processVariables>
+    <a:nodes>
+      <!-- START EVENT -->
+      <a:node id="0" name="Start Event" type="start">
+        <a:transitions>
+          <a:transition to="1"/>
+        </a:transitions>
+      </a:node>
+
+      <!-- EXPRESSION FUNCTION SCRIPT TASK -->
+      <a:node id="1" name="Calculate Ratios and Format Codes" type="scriptTask">
+        <a:description>Uses Custom Expression Functions loaded via our custom Plugin JAR</a:description>
+        <a:inputs>
+          <a:input name="dtiRatio" value="rule!fmcCalculateDebtToIncomeRatio(pv!loanApplication.monthlyDebt, pv!loanApplication.annualIncome / 12.0)"/>
+          <a:input name="formattedCode" value="rule!fmcFormatReferenceNumber(pv!loanApplication.purpose, 98765L)"/>
+        </a:inputs>
+        <a:outputs>
+          <a:output name="dtiRatio" target="pv!loanApplication.dtiRatio"/>
+          <a:output name="formattedCode" target="pv!formattedCode"/>
+        </a:outputs>
+        <a:transitions>
+          <a:transition to="2"/>
+        </a:transitions>
+      </a:node>
+
+      <!-- CUSTOM SMART SERVICE NODE -->
+      <a:node id="2" name="Freddie Mac Custom Underwriting Service" type="customSmartService">
+        <a:class>com.freddiemac.appian.plugins.UnderwritingSmartService</a:class>
+        <a:inputs>
+          <a:input name="Applicant Name" value="pv!loanApplication.applicantName"/>
+          <a:input name="Email" value="pv!loanApplication.email"/>
+          <a:input name="Loan Amount" value="pv!loanApplication.loanAmount"/>
+          <a:input name="Annual Income" value="pv!loanApplication.annualIncome"/>
+          <a:input name="Credit Score" value="pv!loanApplication.creditScore"/>
+          <a:input name="Purpose" value="pv!loanApplication.purpose"/>
+          <a:input name="Client Service URL" value="&quot;http://localhost:8080&quot;"/>
+        </a:inputs>
+        <a:outputs>
+          <a:output name="Loan ID" target="pv!loanId"/>
+          <a:output name="Evaluation Status" target="pv!evaluationStatus"/>
+          <a:output name="Evaluation Notes" target="pv!evaluationNotes"/>
+        </a:outputs>
+        <a:transitions>
+          <a:transition to="3"/>
+        </a:transitions>
+      </a:node>
+
+      <!-- ROUTING GATEWAY -->
+      <a:node id="3" name="Integration Routing Gateway" type="xor">
+        <a:rules>
+          <a:rule expression="pv!evaluationStatus = &quot;APPROVED&quot;" transitionTo="4"/>
+          <a:rule expression="pv!evaluationStatus = &quot;MANUAL_REVIEW&quot;" transitionTo="5"/>
+          <a:rule expression="pv!evaluationStatus = &quot;SOAP_EVAL&quot;" transitionTo="8"/>
+          <a:rule expression="true" transitionTo="6"/>
+        </a:rules>
+      </a:node>
+
+      <!-- SUBMIT TO REST INTEGRATION -->
+      <a:node id="4" name="Persist via REST API" type="integration">
+        <a:integrationUuid>e4db3fe1-35b8-4d51-9689-a9a7a9de5641</a:integrationUuid>
+        <a:inputs>
+          <a:input name="loanApplication" value="pv!loanApplication"/>
+        </a:inputs>
+        <a:transitions>
+          <a:transition to="7"/>
+        </a:transitions>
+      </a:node>
+
+      <!-- SUBMIT TO STRUTS ACTION INTEGRATION -->
+      <a:node id="5" name="Log via Struts MVC Action" type="integration">
+        <a:integrationUuid>f5bc7a3f-1234-abcd-abcd-9876543210ab</a:integrationUuid>
+        <a:inputs>
+          <a:input name="loanApplication" value="pv!loanApplication"/>
+        </a:inputs>
+        <a:transitions>
+          <a:transition to="7"/>
+        </a:transitions>
+      </a:node>
+
+      <!-- SUBMIT TO IT SETUP SERVLET -->
+      <a:node id="6" name="Notify IT Setup Servlet" type="integration">
+        <a:integrationUuid>d19c8f0f-8c31-4a5f-9e12-d2a9a8be5678</a:integrationUuid>
+        <a:inputs>
+          <a:input name="applicantName" value="pv!loanApplication.applicantName"/>
+          <a:input name="email" value="pv!loanApplication.email"/>
+        </a:inputs>
+        <a:transitions>
+          <a:transition to="7"/>
+        </a:transitions>
+      </a:node>
+
+      <!-- SUBMIT TO SOAP INTEGRATION -->
+      <a:node id="8" name="Persist via SOAP Web Service" type="integration">
+        <a:integrationUuid>e4db3fe1-35b8-4d51-9689-a9a7a9de5642</a:integrationUuid>
+        <a:inputs>
+          <a:input name="loanApplication" value="pv!loanApplication"/>
+        </a:inputs>
+        <a:transitions>
+          <a:transition to="7"/>
+        </a:transitions>
+      </a:node>
+
+      <!-- END EVENT -->
+      <a:node id="7" name="End Event" type="end"/>
+    </a:nodes>
+    <a:roleMap>
+      <a:role name="Administrator"/>
+      <a:role name="Initiator"/>
+    </a:roleMap>
+  </processModel>
+</processModelObject>
