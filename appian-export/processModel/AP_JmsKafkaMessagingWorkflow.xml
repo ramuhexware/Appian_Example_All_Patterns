@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<processModelObject xmlns:a="http://www.appian.com/ae/types/2009"
+                    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <processModel name="AP_JmsKafkaMessagingWorkflow"
+                uuid="a7f3d9c2-4e21-4b8a-9f01-bc3d7e6a0012">
+    <a:uuid>a7f3d9c2-4e21-4b8a-9f01-bc3d7e6a0012</a:uuid>
+    <a:name>AP_JmsKafkaMessagingWorkflow</a:name>
+    <a:description>
+      Unified messaging workflow demonstrating Appian publishing events to Java
+      consumers via both JMS (ActiveMQ) and Kafka.
+    </a:description>
+
+    <a:processVariables>
+      <a:processVariable name="loanId" type="xsd:string">
+        <a:isParameter>true</a:isParameter>
+        <a:description>Unique identifier of the loan application</a:description>
+      </a:processVariable>
+      <a:processVariable name="loanAmount" type="xsd:double">
+        <a:isParameter>true</a:isParameter>
+        <a:description>Requested loan amount</a:description>
+      </a:processVariable>
+      <a:processVariable name="applicantName" type="xsd:string">
+        <a:isParameter>true</a:isParameter>
+      </a:processVariable>
+      <a:processVariable name="routingDecision" type="xsd:string"/>
+      <a:processVariable name="messageSent" type="xsd:boolean"/>
+    </a:processVariables>
+
+    <a:nodes>
+
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- START                                                       -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <a:node id="0" name="Start Event" type="start">
+        <a:transitions>
+          <a:transition to="1"/>
+        </a:transitions>
+      </a:node>
+
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- SCRIPT TASK: Evaluate loan and decide routing              -->
+      <!-- Parser: scriptTask → AppianSailExpressionExtractor callees -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <a:node id="1" name="Evaluate Loan Application" type="scriptTask">
+        <a:description>Assess the loan application and set routing decision</a:description>
+        <a:inputs>
+          <a:input name="routingDecision"
+                   value="if(pv!loanAmount > 500000, &quot;KAFKA&quot;, &quot;JMS&quot;)"/>
+        </a:inputs>
+        <a:outputs>
+          <a:output name="routingDecision" target="pv!routingDecision"/>
+        </a:outputs>
+        <a:transitions>
+          <a:transition to="2"/>
+        </a:transitions>
+      </a:node>
+
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- GATEWAY: Route by messaging type                           -->
+      <!-- Parser: xor → expression callees                          -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <a:node id="2" name="Route by Messaging Type" type="xor">
+        <a:rules>
+          <a:rule expression="pv!routingDecision = &quot;JMS&quot;"  transitionTo="3"/>
+          <a:rule expression="pv!routingDecision = &quot;KAFKA&quot;" transitionTo="5"/>
+          <a:rule expression="true"                                  transitionTo="3"/>
+        </a:rules>
+      </a:node>
+
+      <a:node id="3" name="Publish Loan Application to JMS Queue" type="jms_publish">
+        <a:description>
+          Publishes a serialised loan application JSON to the ActiveMQ queue.
+          Java consumer: LoanJmsConsumer.processLoanApplication()
+        </a:description>
+        <a:destinationName>loan-processing-queue</a:destinationName>
+        <a:messageBody>
+          a!toJson(a!map(
+            loanId:        pv!loanId,
+            applicantName: pv!applicantName,
+            loanAmount:    pv!loanAmount,
+            source:        "APPIAN_WORKFLOW"
+          ))
+        </a:messageBody>
+        <a:transitions>
+          <a:transition to="4"/>
+        </a:transitions>
+      </a:node>
+
+  
+      <a:node id="5" name="Publish Loan Event to Kafka Topic" type="kafka_publish">
+        <a:description>
+          Publishes a high-value loan event to the Kafka topic for
+          asynchronous processing by Java consumers.
+          Java consumer: LoanKafkaConsumer.consumeLoanEvent()
+        </a:description>
+        <a:topicName>loan-events-topic</a:topicName>
+        <a:partitionKey>pv!loanId</a:partitionKey>
+        <a:messageBody>
+          a!toJson(a!map(
+            loanId:        pv!loanId,
+            applicantName: pv!applicantName,
+            loanAmount:    pv!loanAmount,
+            eventType:     "LOAN_SUBMITTED",
+            source:        "APPIAN_WORKFLOW"
+          ))
+        </a:messageBody>
+        <a:transitions>
+          <a:transition to="6"/>
+        </a:transitions>
+      </a:node>
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- END                                                        -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <a:node id="7" name="End Event" type="end"/>
+
+    </a:nodes>
+
+    <a:roleMap>
+      <a:role name="Administrator"/>
+      <a:role name="Initiator"/>
+    </a:roleMap>
+  </processModel>
+</processModelObject>
